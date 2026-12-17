@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ihsan Anwar — Portfolio Dashboard">
+  <meta name="theme-color" content="#050507">
+  <title>Dashboard | ihsan.dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <div class="dash-shell">
+    <!-- Sidebar -->
+    <aside class="dash-sidebar" id="dashSidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-top">
+        <a class="brand" href="index.html" aria-label="Back to Ihsan Anwar portfolio">
+          <span class="brand-mark">i.</span>
+          <span>ihsan<span class="blue">.</span>dev</span>
+        </a>
+        <span class="sidebar-badge">ADMIN</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-group-label">WORKSPACE</p>
+        <button class="side-link active" data-view="overview">
+          <span class="side-icon">◈</span>
+          <span>Overview</span>
+        </button>
+        <button class="side-link" data-view="projects">
+          <span class="side-icon">◫</span>
+          <span>Projects</span>
+          <span class="side-count" id="navProjectCount">4</span>
+        </button>
+        <button class="side-link" data-view="messages">
+          <span class="side-icon">✉</span>
+          <span>Messages</span>
+          <span class="side-count accent" id="navUnreadCount">2</span>
+        </button>
+        <button class="side-link" data-view="skills">
+          <span class="side-icon">⌘</span>
+          <span>Skills &amp; Stack</span>
+        </button>
+
+        <p class="nav-group-label">SYSTEM</p>
+        <button class="side-link" data-view="settings">
+          <span class="side-icon">⚙</span>
+          <span>Settings</span>
+        </button>
+        <a class="side-link external" href="index.html">
+          <span class="side-icon">↗</span>
+          <span>Live Portfolio</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="profile-mini">
+          <div class="avatar-mark">IA</div>
+          <div class="profile-info">
+            <strong>Ihsan Anwar</strong>
+            <span>Full Stack Developer</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Area -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="dashMenuToggle" aria-label="Toggle sidebar" aria-expanded="false">
+            <span></span><span></span>
+          </button>
+          <div>
+            <p class="section-kicker" id="viewKicker">01 / OVERVIEW</p>
+            <h1 class="topbar-title" id="viewTitle">Portfolio <span class="gradient-text">Overview.</span></h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="search" id="globalSearch" placeholder="Search projects, messages..." aria-label="Search dashboard">
+          </div>
+          <button class="eyebrow status-toggle" id="availabilityToggle" type="button" title="Click to toggle availability">
+            <span class="status-dot"></span>
+            <span id="availabilityText">AVAILABLE FOR OPPORTUNITIES</span>
+          </button>
+          <button class="button button-primary" id="newProjectBtn" type="button">+ New Project</button>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <!-- OVERVIEW VIEW -->
+        <section class="dash-view active" id="view-overview">
+          <div class="kpi-grid">
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">PORTFOLIO VIEWS</span>
+                <span class="trend positive">+18.4%</span>
+              </div>
+              <strong id="kpiViews">1,420</strong>
+              <span class="stat-sub">Last 30 days · Organic &amp; direct</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">STUDENTS GUIDED</span>
+                <span class="trend positive">+3</span>
+              </div>
+              <strong id="kpiStudents">17+</strong>
+              <span class="stat-sub">Programming fundamentals</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">FEATURED PROJECTS</span>
+                <span class="trend neutral">Active</span>
+              </div>
+              <strong id="kpiProjects">4</strong>
+              <span class="stat-sub">Across React, PHP &amp; Node</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">UNREAD MESSAGES</span>
+                <span class="trend accent" id="kpiMsgBadge">Inbox</span>
+              </div>
+              <strong id="kpiMessages">2</strong>
+              <span class="stat-sub">From contact form</span>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <!-- Traffic / Engagement Chart -->
+            <article class="panel-card chart-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker">TRAFFIC ANALYTICS</p>
+                  <h2>Visitor &amp; Project Clicks</h2>
+                </div>
+                <div class="segmented" role="group" aria-label="Chart timeframe">
+                  <button class="seg-btn active" data-range="7d" type="button">7D</button>
+                  <button class="seg-btn" data-range="30d" type="button">30D</button>
+                  <button class="seg-btn" data-range="90d" type="button">90D</button>
+                </div>
+              </div>
+              <div class="chart-wrap" id="trafficChart" aria-label="Visitor activity chart"></div>
+              <div class="chart-legend">
+                <span><i class="dot blue"></i> Portfolio Views</span>
+                <span><i class="dot green"></i> Project Interactions</span>
+              </div>
+            </article>
+
+            <!-- Stack Breakdown -->
+            <article class="panel-card stack-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker">TECH DISTRIBUTION</p>
+                  <h2>Primary Stack</h2>
+                </div>
+                <button class="text-link small-link" data-jump="skills" type="button">Manage ↗</button>
+              </div>
+              <div class="stack-bars" id="stackBreakdown">
+                <div class="stack-row">
+                  <div class="stack-meta"><span>JavaScript / React</span><span>92%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+                </div>
+                <div class="stack-row">
+                  <div class="stack-meta"><span>PHP / Laravel</span><span>85%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+                </div>
+                <div class="stack-row">
+                  <div class="stack-meta"><span>Node.js / Express</span><span>80%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+                </div>
+                <div class="stack-row">
+                  <div class="stack-meta"><span>MySQL / PostgreSQL / Mongo</span><span>84%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:84%"></div></div>
+                </div>
+                <div class="stack-row">
+                  <div class="stack-meta"><span>CSS3 / Tailwind / Bootstrap</span><span>90%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="overview-bottom">
+            <!-- Recent Projects -->
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker">SELECTED WORK</p>
+                  <h2>Active Projects</h2>
+                </div>
+                <button class="text-link small-link" data-jump="projects" type="button">View all ↗</button>
+              </div>
+              <div class="mini-project-list" id="overviewProjectsList"></div>
+            </article>
+
+            <!-- Recent Messages -->
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker">RECENT INQUIRIES</p>
+                  <h2>Latest Messages</h2>
+                </div>
+                <button class="text-link small-link" data-jump="messages" type="button">Open inbox ↗</button>
+              </div>
+              <div class="mini-message-list" id="overviewMessagesList"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- PROJECTS VIEW -->
+        <section class="dash-view" id="view-projects">
+          <div class="view-toolbar">
+            <div class="filter-pills" id="projectFilters">
+              <button class="pill active" data-filter="all" type="button">All</button>
+              <button class="pill" data-filter="Live" type="button">Live</button>
+              <button class="pill" data-filter="In Progress" type="button">In Progress</button>
+              <button class="pill" data-filter="Archived" type="button">Archived</button>
+            </div>
+            <span class="toolbar-meta" id="projectShowingCount">Showing 4 projects</span>
+          </div>
+          <div class="projects-grid" id="dashboardProjectsGrid"></div>
+        </section>
+
+        <!-- MESSAGES VIEW -->
+        <section class="dash-view" id="view-messages">
+          <div class="view-toolbar">
+            <div class="filter-pills" id="messageFilters">
+              <button class="pill active" data-filter="all" type="button">All</button>
+              <button class="pill" data-filter="unread" type="button">Unread</button>
+              <button class="pill" data-filter="starred" type="button">Starred</button>
+            </div>
+            <button class="button button-ghost small-btn" id="markAllReadBtn" type="button">Mark all read</button>
+          </div>
+          <div class="messages-layout">
+            <div class="messages-list panel-card" id="messagesList"></div>
+            <div class="message-detail panel-card" id="messageDetail">
+              <div class="empty-state">Select a message to read details.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKILLS VIEW -->
+        <section class="dash-view" id="view-skills">
+          <div class="skills-grid" id="dashboardSkillsGrid"></div>
+        </section>
+
+        <!-- SETTINGS VIEW -->
+        <section class="dash-view" id="view-settings">
+          <div class="settings-grid">
+            <form class="panel-card settings-form" id="settingsForm">
+              <p class="section-kicker">PROFILE CONFIG</p>
+              <h2>Portfolio Identity</h2>
+              <div class="form-row">
+                <label for="setName">Display Name</label>
+                <input id="setName" type="text" value="Ihsan Anwar">
+              </div>
+              <div class="form-row">
+                <label for="setRole">Role / Headline</label>
+                <input id="setRole" type="text" value="Full Stack Developer">
+              </div>
+              <div class="form-row">
+                <label for="setEmail">Contact Email</label>
+                <input id="setEmail" type="email" value="ihsna.anwar4321@gmail.com">
+              </div>
+              <div class="form-row">
+                <label for="setLocation">Location</label>
+                <input id="setLocation" type="text" value="Islamabad / Rawalpindi, Pakistan">
+              </div>
+              <div class="settings-actions">
+                <button class="button button-primary" type="submit">Save Preferences ↗</button>
+                <button class="button button-ghost" id="resetDemoBtn" type="button">Reset Demo Data</button>
+              </div>
+              <p class="form-feedback" id="settingsFeedback" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="panel-card code-preview-card">
+              <div class="window-bar"><i></i><i></i><i></i><span>developer.js</span></div>
+              <div class="code-content" id="settingsCodePreview"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Project Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="section-kicker">PROJECT EDITOR</p>
+          <h2 id="modalTitle">Add New Project</h2>
+        </div>
+        <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <form id="projectForm">
+        <input type="hidden" id="projId">
+        <div class="form-row">
+          <label for="projTitle">Project Title</label>
+          <input id="projTitle" type="text" placeholder="e.g. Portfolio Analytics" required>
+        </div>
+        <div class="form-two">
+          <div class="form-row">
+            <label for="projType">Category / Type</label>
+            <input id="projType" type="text" placeholder="e.g. Web App" required>
+          </div>
+          <div class="form-row">
+            <label for="projStatus">Status</label>
+            <select id="projStatus">
+              <option value="Live">Live</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Archived">Archived</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-two">
+          <div class="form-row">
+            <label for="projTheme">Card Accent</label>
+            <select id="projTheme">
+              <option value="purple">Purple</option>
+              <option value="blue">Blue</option>
+              <option value="green">Green</option>
+              <option value="orange">Orange</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="projTags">Tech Stack (comma separated)</label>
+            <input id="projTags" type="text" placeholder="React, Node.js, PostgreSQL" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="projDesc">Short Description</label>
+          <textarea id="projDesc" rows="3" placeholder="What does this project solve?" required></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="button button-ghost" id="cancelModalBtn" type="button">Cancel</button>
+          <button class="button button-primary" type="submit">Save Project ↗</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
